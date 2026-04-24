@@ -1,0 +1,29 @@
+# RAG Embedding Pipeline Configuration Template
+# Copy this file to config.yaml and fill in your credentials
+
+database:
+  host: localhost
+  port: 5432
+  dbname: academic_papers
+  user: postgres
+  password: your_password_here   # <-- CHANGE THIS
+
+harvester:
+  data_root: ../data/harvested
+  sources:
+    arxiv: arxiv_papers
+    semantic_scholar: semantic_scholar_papers
+    s2orc: s2orc_papers
+
+embedding:
+  model: all-MiniLM-L6-v2
+  batch_size: 64
+
+storage:
+  chroma_dir: ../data/embeddings/chroma_db
+  bm25_index: ../data/embeddings/bm25_index.pkl
+
+logging:
+  level: INFO
+  file: pipeline.log
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
